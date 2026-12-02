@@ -6,7 +6,7 @@ export default function ContactForm() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || ""); const company = String(data.get("company") || ""); const email = String(data.get("email") || ""); const type = String(data.get("type") || "AI product"); const brief = String(data.get("brief") || "");
-    const subject = encodeURIComponent(`Portfolio enquiry: ${type} — ${name}`);
+    const subject = encodeURIComponent(`Portfolio enquiry: ${type} | ${name}`);
     const body = encodeURIComponent(`Hi Usaid,\n\nMy name is ${name}.\nCompany / context: ${company || "Not provided"}\nReply email: ${email}\nProject type: ${type}\n\nWhat I am trying to build or improve:\n${brief}\n\nBest,\n${name}`);
     setNotice("Opening your email app with the project brief prepared."); window.location.href = `mailto:usaid423@gmail.com?subject=${subject}&body=${body}`;
   }

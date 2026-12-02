@@ -11,13 +11,14 @@ Usaid Ahmed is an AI Engineer, full-stack AI product builder, and Co-Founder of 
 - Full-stack AI integration with FastAPI, Node.js, React, Next.js, databases, and vector stores
 
 ## Selected work
-- AgentHive: an enterprise AI workforce platform in development, with a controlled Sales Agent proof of concept and a roadmap covering permissions, approvals, memory, tools, budgets, and observability.
+- AgentHive: an enterprise AI agent platform in development. The Sales Agent proof of concept uses sandboxed tools. The implemented lifecycle includes scoped OAuth, mandatory sandbox tests, versioned releases with rollback, and approval pause/resume.
 - NeuroGlioma AI: a clinical AI research product in development for pre-biopsy MRI decision support, segmentation, quantification, and visualization. It is not a diagnostic medical device.
+- Teachable Machine AI Platform: a no-code image classifier app with webcam or upload input, confidence scores, and model export. Case study: /work/teachable-machine-ai. Source: https://github.com/usaidahmed01/Teachable-Machine-Ai
 - SmartFace AI: an academic team project combining face detection, recognition, movement checks, liveness experimentation, calibrated thresholds, attendance rules, and PostgreSQL.
 - Karachi AQI Forecasting: a 10Pearls internship contribution involving API ingestion, Parquet data workflows, feature engineering, multiple forecasting models, and a Streamlit dashboard.
 
 ## Verified engineering signals
-- NeuroGlioma AI selected classifier: ROC-AUC 0.933 and PR-AUC 0.953 on the documented evaluation.
+- NeuroGlioma AI selected classifier: ROC-AUC 0.933 and PR-AUC 0.953 in 5-fold out-of-fold cross-validation, not clinical validation.
 - Clinical AI workflow: 47 automated cross-phase validation checks passed at the reported checkpoint.
 - MRI preparation uses four aligned sequences: T1C, T1, T2, and FLAIR.
 - AQI work covers 24, 48, and 72-hour forecasting horizons.
@@ -31,7 +32,10 @@ Usaid Ahmed is an AI Engineer, full-stack AI product builder, and Co-Founder of 
 ## Founder build log
 - Index: /build-log
 - Tracks AgentHive product decisions and engineering milestones without presenting roadmap items as completed work.
-- Current documented stage: multi-tenant MVP architecture in progress after a controlled Sales Agent proof of concept.
+- Current documented stage: the natural-language Agent Builder and multi-tenant MVP are in development. Marketplace, verified long-term memory, billing, and pilots are planned.
+
+## Applied experience
+- Saylani AI Engineering internship (May to August 2026): built a FIFA World Cup RAG chatbot over Wikipedia using vector retrieval and cross-encoder reranking; contributed to LangGraph workflows and document question answering.
 
 ## Useful routes
 - Recruiter fast track, role-specific profiles, and downloadable CV: /hire-me

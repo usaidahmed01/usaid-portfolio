@@ -6,7 +6,7 @@ export const site = {
   github: "https://github.com/usaidahmed01",
   linkedin: "https://www.linkedin.com/in/usaid-ahmed-2127702b1/",
   description:
-    "Usaid Ahmed designs and builds agentic AI workflows, RAG systems, machine-learning products, and full-stack AI applications.",
+    "Usaid Ahmed builds and evaluates agentic AI, LLM applications, retrieval systems, and machine-learning products.",
 };
 
 export const services = [
@@ -70,7 +70,7 @@ export const engineeringMetrics = [
   {
     value: "0.933",
     label: "ROC-AUC",
-    context: "Selected GBM classifier on held-out evaluation data",
+    context: "Selected GBM classifier, 5-fold out-of-fold cross-validation",
   },
   {
     value: "47",
@@ -89,37 +89,57 @@ export const engineeringMetrics = [
   },
 ];
 
-export const caseStudies = [
+type CaseStudy = {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  summary: string;
+  accent: string;
+  tags: string[];
+  role: string;
+  challenge: string;
+  approach: string;
+  proof: string;
+  status: string;
+  architecture: string[];
+  decisions: { title: string; reason: string }[];
+  proofPoints: string[];
+  metrics: { value: string; label: string; detail: string }[];
+  next: string;
+  repo?: string;
+};
+
+export const caseStudies: CaseStudy[] = [
   {
     slug: "agenthive",
     title: "AgentHive",
     eyebrow: "Founder venture · In development",
     summary:
-      "Designing an enterprise AI workforce control room for building, governing, and monitoring secure business agents.",
+      "Co-building a multi-tenant platform for creating AI agents, testing their behavior, and putting people in control of high-impact actions.",
     accent: "lime",
-    tags: ["Agentic AI", "Multi-tenant SaaS", "Governance"],
+    tags: ["LangGraph", "Next.js", "FastAPI", "PostgreSQL"],
     role: "Co-Founder · AI architecture · Product execution",
     challenge:
       "Business teams lose time moving between email, CRM, calendars, documents, and approval chains. Simple chatbots cannot safely execute that work, while unrestricted agents create operational risk.",
     approach:
-      "AgentHive combines an agent marketplace and natural-language builder with controlled tools, employee permissions, human approvals, scoped memory, budgets, task timelines, and auditability.",
+      "The natural-language Agent Builder in development turns a requirements questionnaire into a validated blueprint for the model, trigger, tools, memory, approvals, and tests. It uses registered nodes and tool actions rather than allowing arbitrary ones.",
     proof:
-      "A controlled Sales Agent proof of concept can plan a workflow, read seeded memory, draft follow-ups, suggest meeting slots, pause for approval, and generate a report using simulated business tools.",
-    status: "Controlled proof of concept",
-    architecture: ["Natural-language task", "Planner + scoped memory", "Simulated business tools", "Human approval + report"],
+      "The controlled Sales Agent proof of concept can plan multi-step work, recall context, draft follow-ups, and generate reports across three sandboxed business tools. The agent lifecycle now includes scoped OAuth, mandatory sandbox safety scenarios, immutable releases with rollback, and approval pause/resume.",
+    status: "Multi-tenant MVP in development",
+    architecture: ["Next.js control plane", "FastAPI + Celery execution", "Scoped tools + sandbox tests", "Human approval + audit trail"],
     decisions: [
       { title: "Approval before action", reason: "High-impact actions pause with enough context for a person to review the proposed outcome." },
       { title: "Scoped memory", reason: "Context is limited by employee, workspace, and task instead of becoming an unrestricted shared history." },
-      { title: "Observable execution", reason: "A visible task timeline makes plans, tool calls, waits, and failures inspectable." },
+      { title: "Reviewable releases", reason: "Mandatory safety scenarios run in a sandbox before versioned releases; rollback can return execution to a known version." },
     ],
-    proofPoints: ["End-to-end sales workflow runs through controlled tools", "Approval state is preserved before execution", "Budgets, permissions, memory, and audit are treated as product controls"],
+    proofPoints: ["Five product controls: human approvals, permissions, scoped memory, budgets, and an audit trail.", "Signed internal requests, secret redaction, and explicit labels for untrusted memory, retrieval, and tool data protect the control and execution layers.", "Encrypted least-privilege OAuth is implemented in the agent lifecycle; the proof of concept uses sandboxed business tools."],
     metrics: [
       { value: "01", label: "Controlled POC", detail: "End-to-end sales-agent workflow" },
       { value: "03", label: "Simulated tools", detail: "Business actions tested safely" },
       { value: "05", label: "Control layers", detail: "Approval, permission, memory, budget, audit" },
     ],
     next:
-      "The product roadmap moves from the controlled proof of concept toward real OAuth connectors, multi-tenant workspaces, three pre-built agents, verified memory, usage credits, and enterprise controls.",
+      "The Agent Builder and the multi-tenant MVP are in development. The marketplace, human-verified long-term memory, credit-based billing, and Sales, Support, and HR pilots are roadmap items, not live customer deployments.",
   },
   {
     slug: "neuroglioma-ai",
@@ -129,29 +149,57 @@ export const caseStudies = [
       "Building a pre-biopsy MRI decision-support workflow for glioblastoma identification, segmentation, and quantification.",
     accent: "cyan",
     tags: ["Medical imaging", "MONAI", "FastAPI"],
+    repo: "https://github.com/usaidahmed01/GBM-Tumor-Detection-System",
     role: "AI engineering · Backend · Product workflow",
     challenge:
       "MRI review involves complex, multi-sequence imaging data and demands careful uncertainty handling. A useful research system must go beyond a binary prediction and preserve traceability and clinical caution.",
     approach:
-      "The system combines calibrated classification, safety bands, DICOM/NIfTI quality gates, 3D segmentation, physical tumor quantification, anatomical localization, and a clinical viewer.",
+      "The system validates four MRI sequences from DICOM or NIfTI input. A fine-tuned EfficientNetV2-S classifier uses temperature scaling and three decision bands. A MONAI bundle segments whole tumor, tumor core, and enhancing tumor; volume checks use physical imaging geometry.",
     proof:
-      "The current implementation includes a calibrated 2D classifier, validated multi-modal volume preparation, a verified MONAI segmentation bundle, physical geometry checks, and a tested clinical-viewer backend.",
+      "The calibrated 2D classifier was evaluated with 5-fold out-of-fold cross-validation. Test-time augmentation and embedding-based out-of-distribution detection can send unreliable predictions to an indeterminate result. Grad-CAM is available as a review aid. Segmentation and volume outputs are exposed through a FastAPI clinical-viewer backend.",
     status: "Research system in development",
-    architecture: ["DICOM / NIfTI input", "Quality gates + alignment", "Classification + segmentation", "Clinical viewer + report"],
+    architecture: ["DICOM / NIfTI input", "Four-sequence quality gates", "Classification + segmentation", "Measurements + viewer backend"],
     decisions: [
       { title: "Separate evidence stages", reason: "Classification, segmentation, geometry, and reporting remain independently inspectable." },
       { title: "Calibrated safety bands", reason: "The workflow communicates uncertainty instead of turning every score into a diagnosis." },
       { title: "Physical-space checks", reason: "Volume measurements are verified against imaging geometry rather than raw pixel counts." },
     ],
-    proofPoints: ["Held-out classifier evaluation is documented", "Four MRI sequences pass preparation and geometry checks", "Clinical-viewer backend is covered by cross-phase automated validation"],
+    proofPoints: ["Classifier scores come from 5-fold out-of-fold cross-validation, not external clinical validation.", "Input gates check T1, T1C, T2, and FLAIR before inference.", "Cross-phase automated checks cover the clinical-viewer backend at the reported checkpoint."],
     metrics: [
-      { value: "0.933", label: "ROC-AUC", detail: "Selected classifier" },
-      { value: "0.953", label: "PR-AUC", detail: "Selected classifier" },
+      { value: "0.933", label: "ROC-AUC", detail: "5-fold out-of-fold evaluation" },
+      { value: "0.953", label: "PR-AUC", detail: "5-fold out-of-fold evaluation" },
       { value: "47", label: "Automated checks", detail: "Cross-phase validation" },
       { value: "04", label: "MRI sequences", detail: "T1C · T1 · T2 · FLAIR" },
     ],
     next:
-      "Ongoing work focuses on completing the clinical viewer, decision fusion, reporting, validation, and deployment without presenting the research system as a medical diagnosis.",
+      "A research prototype for decision support, not a diagnostic tool. The classifier results do not establish clinical performance or readiness for use in patient care.",
+  },
+  {
+    slug: "teachable-machine-ai",
+    title: "Teachable Machine AI Platform",
+    eyebrow: "Applied machine learning · No-code training",
+    summary: "A no-code app for training a custom image classifier with uploaded photos or webcam samples, then testing and exporting the model.",
+    accent: "teachable",
+    tags: ["PyTorch", "scikit-learn", "FastAPI", "Streamlit"],
+    repo: "https://github.com/usaidahmed01/Teachable-Machine-Ai",
+    role: "End-to-end implementation · Model, API, and interface",
+    challenge: "Someone who needs a custom image classifier should be able to define labels, add examples, and see what the model predicts without writing a training script.",
+    approach: "A pretrained MobileNetV3-Small extracts image features. A Logistic Regression classifier learns the user’s classes from those features, while Streamlit guides dataset setup, training, and prediction.",
+    proof: "Users can create classes, add samples by upload or webcam, train a classifier, test on new images with per-class confidence scores, and export the trained model. FastAPI serves the workflow and Docker Compose runs the frontend and backend together.",
+    status: "Built · Public source code",
+    architecture: ["Image uploads or webcam", "MobileNetV3-Small features", "Logistic Regression", "Predictions + model export"],
+    decisions: [
+      { title: "Reuse pretrained features", reason: "Train a lightweight classifier on top of existing features instead of training a vision backbone from scratch." },
+      { title: "Make classes visible", reason: "Let users define their labels and collect examples per class before they train." },
+      { title: "Show model confidence", reason: "Expose scores for each class so users can see when the model is less decisive." },
+    ],
+    proofPoints: ["Image upload and webcam capture are both supported.", "FastAPI handles training, prediction, and model export.", "Docker Compose brings up the Streamlit and API services together."],
+    metrics: [
+      { value: "02", label: "Input methods", detail: "Upload and webcam" },
+      { value: "10", label: "FastAPI endpoints", detail: "Dataset, training, prediction, and export workflows" },
+      { value: "02", label: "App services", detail: "Streamlit interface and FastAPI backend" },
+    ],
+    next: "Source and local setup instructions are public. Confidence scores are model outputs, not an accuracy guarantee, and the case study does not claim a hosted demo.",
   },
   {
     slug: "smartface-ai",
@@ -163,7 +211,7 @@ export const caseStudies = [
     tags: ["Computer vision", "Liveness", "PostgreSQL"],
     role: "Project Lead · AI/ML · Backend integration",
     challenge:
-      "A facial-attendance product must handle unknown faces, spoof attempts, uncertain recognition, repeated check-ins, and operational auditability—not only return a similarity score.",
+      "A facial-attendance product must handle unknown faces, spoof attempts, uncertain recognition, repeated check-ins, and operational auditability. Returning a similarity score is not enough.",
     approach:
       "The team integrated SCRFD detection, ArcFace recognition, MediaPipe head movement, MiniFASNet liveness experiments, calibrated thresholds, unknown rejection, PostgreSQL, and explicit attendance rules.",
     proof:
@@ -253,7 +301,7 @@ export const insights = [
   {
     slug: "human-approval-is-product-design",
     category: "Agentic AI",
-    title: "Human approval is product design—not a safety popup",
+    title: "Human approval is product design, not a safety popup",
     description:
       "Good approval flows preserve momentum while making risky actions understandable, reversible, and accountable.",
     date: "August 6, 2026",

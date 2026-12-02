@@ -58,9 +58,10 @@ export function HeroCharacter() {
 
 export function ProjectVisual({ variant, compact = false }: { variant: string; compact?: boolean }) {
   return <div className={`project-visual visual-${variant} ${compact ? "compact" : ""}`} aria-hidden="true"><div className="visual-grid" />
-    {variant === "lime" && <div className="agent-ui"><div className="agent-top"><i /><span>Agent run · approval required</span><b>LIVE</b></div><div className="agent-flow"><span>Plan</span><em /><span>Retrieve</span><em /><span>Act</span></div><div className="agent-approval"><i>!</i><div><small>Human checkpoint</small><strong>Send follow-up draft?</strong></div><button>Review →</button></div></div>}
+    {variant === "lime" && <div className="agent-ui"><div className="agent-top"><i /><span>Agent run · approval required</span><b>SANDBOX</b></div><div className="agent-flow"><span>Plan</span><em /><span>Retrieve</span><em /><span>Act</span></div><div className="agent-approval"><i>!</i><div><small>Human checkpoint</small><strong>Send follow-up draft?</strong></div><button>Review →</button></div></div>}
     {variant === "cyan" && <div className="scan-ui"><div className="scan-brain"><span /><i /><b /></div><div className="scan-data"><small>VOLUME ANALYSIS</small><strong>WT · TC · ET</strong><div><span style={{width:"78%"}} /><span style={{width:"56%"}} /><span style={{width:"33%"}} /></div></div></div>}
     {variant === "violet" && <div className="face-ui"><div className="face-frame"><i /><i /><i /><i /><span className="face-line" /></div><div className="face-copy"><small>IDENTITY SIGNAL</small><strong>Recognition gated</strong><span>Detection · movement · liveness</span></div></div>}
+    {variant === "teachable" && <div className="teachable-ui"><div><span>IMAGE CLASSIFIER</span><strong>Training session</strong></div><ul><li>01 <strong>Add image samples</strong><span>Upload / webcam</span></li><li>02 <strong>Train on your classes</strong><span>Transfer learning</span></li><li>03 <strong>Test a prediction</strong><span>View confidence</span></li></ul></div>}
     {variant === "orange" && <div className="chart-ui"><div className="chart-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="chart-line" /><div className="chart-copy"><small>PM2.5 FORECAST</small><strong>24 · 48 · 72 HRS</strong></div></div>}
   </div>;
 }

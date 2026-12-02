@@ -12,7 +12,7 @@ export function AnimatedMetrics() {
     <div className="metrics-heading">
       <p className="kicker"><span>Career in numbers</span></p>
       <h2 id="personal-metrics-title">Breadth, backed by building.</h2>
-      <p>Clear signals from my current engineering journey—grounded in completed training, applied roles, and systems I have built or am actively building.</p>
+      <p>Clear signals from my current engineering journey, grounded in completed training, applied roles, and systems I have built or am actively building.</p>
     </div>
     <div className="metrics-grid">
       {metrics.map((metric, index) => <article key={metric.label}>

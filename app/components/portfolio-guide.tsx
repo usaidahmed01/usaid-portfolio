@@ -9,7 +9,7 @@ type Message = { id: number; role: "user" | "assistant"; content: string; links?
 const greeting: Message = {
   id: 1,
   role: "assistant",
-  content: "Hi—I’m Usaid’s AI portfolio assistant. Ask me about his projects, technical stack, services, experience, or whether he fits your AI product challenge.",
+  content: "Hi, I’m Usaid’s AI portfolio assistant. Ask me about his projects, technical stack, services, experience, or whether he fits your AI product challenge.",
   links: [{ href: "/work", label: "Selected work" }, { href: "/hire-me", label: "Hiring profile" }],
 };
 

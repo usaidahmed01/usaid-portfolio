@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(path = "/") {
@@ -63,6 +64,14 @@ test("renders portfolio metadata and primary positioning", async () => {
   assert.match(html, /Ask about my work/i);
   assert.match(html, /USAID’S AI ASSISTANT/i);
   assert.match(html, /Open AI portfolio assistant/i);
+  assert.match(html, /How engagements work/i);
+  assert.match(html, /3 to 5 working days/i);
+  assert.match(html, /2 to 4 weeks/i);
+  assert.match(html, /6 to 10 weeks/i);
+  assert.match(html, /These are planning ranges, not fixed promises/i);
+  assert.doesNotMatch(html, /Clarity before complexity/i);
+  assert.doesNotMatch(html, /Let’s find the first useful move/i);
+  assert.doesNotMatch(html, /—/);
 });
 
 test("keeps the portrait on the homepage and the about page professionally focused", async () => {
@@ -79,6 +88,7 @@ test("animates project evidence and provides a dedicated call-booking route", as
   const project = await render("/work/neuroglioma-ai");
   assert.equal(project.response.status, 200);
   assert.match(project.html, /0\.933 ROC-AUC/i);
+  assert.match(project.html, /class="count-up-value"[^>]*>0\.933<\/span>/i);
   assert.match(project.html, /count-up-value/i);
   assert.match(project.html, /System architecture/i);
   assert.match(project.html, /Engineering decisions/i);
@@ -89,6 +99,16 @@ test("animates project evidence and provides a dedicated call-booking route", as
   assert.match(booking.html, /Thirty minutes to find/i);
   assert.match(booking.html, /Request the call/i);
   assert.match(booking.html, /Google Meet/i);
+});
+
+test("server-renders truthful metric values before count-up enhancement", async () => {
+  const home = await render("/");
+  assert.equal(home.response.status, 200);
+  const metricHtml = home.html.replace(/<!--.*?-->/g, "");
+  assert.match(metricHtml, /class="count-up-value"[^>]*>25\+<\/span>/i);
+  assert.match(metricHtml, /class="count-up-value"[^>]*>6\+<\/span>/i);
+  assert.match(metricHtml, /class="count-up-value"[^>]*>2<\/span>/i);
+  assert.match(metricHtml, /class="count-up-value"[^>]*>1<\/span>/i);
 });
 
 test("provides recruiter proof, downloadable CV, and interactive lead qualification", async () => {
@@ -116,6 +136,36 @@ test("publishes an honest founder build log", async () => {
   assert.match(buildLog.html, /Multi-tenant MVP architecture/i);
   assert.match(buildLog.html, /Controlled Sales Agent/i);
   assert.match(buildLog.html, /Nothing planned is presented as already shipped/i);
+});
+
+test("features Teachable Machine without removing the existing work case studies", async () => {
+  const [home, work, teachable, gbm] = await Promise.all([
+    render(), render("/work"), render("/work/teachable-machine-ai"), render("/work/neuroglioma-ai"),
+  ]);
+  for (const page of [home, work, teachable, gbm]) assert.equal(page.response.status, 200);
+  const featured = home.html.match(/<div class="featured-work">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(featured, /\/work\/agenthive[\s\S]*\/work\/neuroglioma-ai[\s\S]*\/work\/teachable-machine-ai/);
+  assert.doesNotMatch(featured, /\/work\/smartface-ai/);
+  assert.match(work.html, /\/work\/smartface-ai/);
+  assert.match(work.html, /\/work\/aqi-forecasting/);
+  assert.match(teachable.html, /github\.com\/usaidahmed01\/Teachable-Machine-Ai/);
+  assert.match(teachable.html, /MobileNetV3-Small/);
+  assert.match(gbm.html, /5-fold out-of-fold cross-validation/i);
+  assert.match(gbm.html, /GBM-Tumor-Detection-System/);
+  assert.match(gbm.html, /indeterminate/i);
+});
+
+test("aligns the internship dates, CV and portfolio assistant with the updated profile", async () => {
+  const [about, hire, assistant] = await Promise.all([
+    render("/about"), render("/hire-me"), askAssistant("What is Usaid's Teachable Machine project?"),
+  ]);
+  assert.match(about.html, /May to August 2026/);
+  assert.doesNotMatch(about.html, /Today, as an AI Engineering Intern/i);
+  assert.match(hire.html, /FIFA World Cup RAG chatbot/);
+  assert.equal(assistant.json.links[0].href, "/work/teachable-machine-ai");
+  const asset = await readFile(new URL("../dist/client/Usaid-Ahmed-CV.pdf", import.meta.url));
+  const original = await readFile(new URL("../public/Usaid-Ahmed-CV.pdf", import.meta.url));
+  assert.deepEqual(asset, original);
 });
 
 test("portfolio assistant returns grounded replies without exposing an API key", async () => {

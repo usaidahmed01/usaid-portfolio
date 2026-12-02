@@ -23,26 +23,26 @@ function readValue(rawValue: string | number) {
 export function CountUpValue({ value, className, duration = 1400, label }: CountUpValueProps) {
   const parsed = useMemo(() => readValue(value), [value]);
   const targetRef = useRef<HTMLSpanElement>(null);
-  const [current, setCurrent] = useState(0);
+  // Render the factual value into the initial HTML. Crawlers, no-JS visitors,
+  // and assistive technology should never receive a misleading zero metric.
+  const [current, setCurrent] = useState(() => parsed?.numeric ?? 0);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
     if (!parsed) return;
     const target = targetRef.current;
     if (!target) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frame = requestAnimationFrame(() => {
-        setCurrent(parsed.numeric);
-        setStarted(true);
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Reset only after the metric starts entering view. The server-rendered
+    // fallback remains the truthful final value for non-visual consumers.
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) {
+        setCurrent(0);
         setStarted(true);
         observer.disconnect();
       }
-    }, { threshold: 0.45 });
+    }, { threshold: 0.05 });
     observer.observe(target);
     return () => observer.disconnect();
   }, [parsed]);

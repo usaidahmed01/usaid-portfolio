@@ -9,7 +9,7 @@ const tracks = [
     label: "AI Engineer",
     headline: "Applied intelligence with an evaluation mindset.",
     summary: "Best for teams building ML, RAG, agentic, or computer-vision systems that need to become dependable product workflows.",
-    focus: ["Model and retrieval evaluation", "Agent orchestration and controls", "ML and vision pipelines", "FastAPI product integration"],
+    focus: ["Model and retrieval evaluation", "LangGraph orchestration, approvals, and tracing", "ML and vision pipelines", "FastAPI product integration"],
     proof: [{ title: "NeuroGlioma AI", href: "/work/neuroglioma-ai" }, { title: "AgentHive", href: "/work/agenthive" }],
   },
   {
@@ -17,8 +17,8 @@ const tracks = [
     label: "Full-Stack AI",
     headline: "From model endpoint to usable interface.",
     summary: "Best for product teams that need one engineer to connect AI capabilities with APIs, databases, state, interfaces, and delivery workflows.",
-    focus: ["Python · FastAPI · Node.js", "React · Next.js interfaces", "PostgreSQL · MongoDB · Supabase", "Docker and CI/CD workflows"],
-    proof: [{ title: "SmartFace AI", href: "/work/smartface-ai" }, { title: "AgentHive", href: "/work/agenthive" }],
+    focus: ["Python · FastAPI · Streamlit", "React · Next.js interfaces", "PostgreSQL · MongoDB · Supabase", "Docker and CI/CD workflows"],
+    proof: [{ title: "Teachable Machine AI Platform", href: "/work/teachable-machine-ai" }, { title: "AgentHive", href: "/work/agenthive" }],
   },
   {
     id: "product",
